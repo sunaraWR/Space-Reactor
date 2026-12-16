@@ -36,7 +36,7 @@ export default function AuthCard() {
             const hasLetter = /[A-Za-z]/.test(password);
             const hasSymbol = /[^A-Za-z0-9]/.test(password);
             if (password.length < 5 || !hasLetter || !hasSymbol) {
-                setError('Password must be at least 5 characters and use both letters and symbols. Example: harbor!');
+                setError('Password must be at least 5 characters and use both letters and symbols. Example: reactor!');
                 return;
             }
             if (password !== confirmPassword) {
@@ -65,7 +65,7 @@ export default function AuthCard() {
 
     return (
         <div className="w-full max-w-[400px] mx-auto">
-            <div className="clean-card shadow-[0_0_60px_rgba(0,0,0,0.7)] animate-fade-in relative transition-all duration-500 overflow-hidden flex flex-col">
+            <div className="access clean-card shadow-[0_0_60px_rgba(0,0,0,0.7)] animate-fade-in relative transition-all duration-500 overflow-hidden flex flex-col">
                 {/* Fixed Tab Header */}
                 <div className="flex border-b border-white/10 bg-white/5 rounded-t-[20px] shrink-0">
                     <button
@@ -94,13 +94,9 @@ export default function AuthCard() {
                     <div key={activeTab} className="animate-slide-up">
                         <div className="mb-6 text-center">
                             <h2 className="text-2xl font-black text-white mb-1 uppercase tracking-tighter">
-                                {activeTab === 'login' ? 'Mission Access' : 'New Agent'}
+                                {activeTab === 'login' ? 'Engineer login' : 'New engineer'}
                             </h2>
-                            <p className="text-slate-400 text-[9px] font-bold uppercase tracking-[0.2em] opacity-60">
-                                {activeTab === 'login'
-                                    ? 'Authorize your dock credentials'
-                                    : 'Establish your agent identity'}
-                            </p>
+
                         </div>
 
                         {error && (
@@ -111,7 +107,7 @@ export default function AuthCard() {
 
                         <form className="space-y-4" onSubmit={handleSubmit}>
                             <div className="space-y-1.5">
-                                <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Agent Alias</label>
+                                <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Username</label>
                                 <input
                                     type="text"
                                     placeholder="@username"
@@ -124,10 +120,10 @@ export default function AuthCard() {
 
                             {activeTab === 'signup' && (
                                 <div className="space-y-1.5">
-                                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Secure Email</label>
+                                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Email</label>
                                     <input
                                         type="email"
-                                        placeholder="agent@harbor.hq"
+                                        placeholder="agent@reactor.hq"
                                         className="form-input py-3 text-xs"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
@@ -137,23 +133,23 @@ export default function AuthCard() {
                             )}
 
                             <div className="space-y-1.5">
-                                <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Mission Password</label>
+                                <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Password</label>
                                 <input
                                     type="password"
-                                    placeholder="harbor!"
+                                    placeholder="reactor!"
                                     className="form-input py-3 text-xs"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     required
                                 />
                                 {activeTab === 'signup' && (
-                                    <p className="text-[10px] text-slate-500">At least 5 characters, with a letter and a symbol. Example: harbor!</p>
+                                    <p className="text-[10px] text-slate-500">At least 5 characters, with a letter and a symbol. Example: reactor!</p>
                                 )}
                             </div>
 
                             {activeTab === 'signup' && (
                                 <div className="space-y-1.5">
-                                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Verify Passphrase</label>
+                                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-500 ml-1">Confirm password</label>
                                     <input
                                         type="password"
                                         placeholder="Confirm your password"
@@ -170,18 +166,18 @@ export default function AuthCard() {
                                 className="shine-button w-full mt-2 py-4 rounded-xl text-[10px] font-black uppercase tracking-[0.3em] disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-95 transition-all"
                                 disabled={loading}
                             >
-                                {loading ? 'Transmitting...' : (activeTab === 'login' ? 'Authorize' : 'Initialize Agent')}
+                                {loading ? 'Transmitting...' : (activeTab === 'login' ? 'Sign in \u00bb' : 'Create account')}
                             </button>
                         </form>
 
                         <div className="mt-7 text-center border-t border-white/5 pt-5">
                             <button
                                 onClick={() => handleTabChange(activeTab === 'login' ? 'signup' : 'login')}
-                                className="text-[9px] font-black uppercase tracking-[0.2em] text-pink-400 hover:text-pink-300 transition-colors"
+                                className="text-xs font-bold uppercase tracking-wider text-pink-300 hover:text-pink-300 transition-colors"
                             >
                                 {activeTab === 'login'
-                                    ? "New Agent? Create Profile"
-                                    : "Existing Agent? Access HQ"}
+                                    ? "Create an account"
+                                    : "Already registered? Sign in"}
                             </button>
                         </div>
                     </div>

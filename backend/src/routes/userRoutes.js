@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../db');
 const { requireIdentity, samePlayer } = require('../identity');
 
-const DEFAULT_PICTURE = 'https://robohash.org/harbour-release?set=set1&size=200x200';
+const DEFAULT_PICTURE = 'https://robohash.org/space-reactor?set=set1&size=200x200';
 
 function pictureAddress(stored) {
     const value = String(stored || '');
@@ -62,7 +62,7 @@ router.post('/login', async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
 
-        const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h', issuer: 'space_reactor' });
         res.json({ token, user: { id: user.id, username: user.username, email: user.email, game_name: user.game_name || user.username, avatar: pictureAddress(user.avatar), missions_count: user.missions_count, avg_time: user.avg_time } });
     } catch (err) {
         res.status(500).json({ error: err.message });

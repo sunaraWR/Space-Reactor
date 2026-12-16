@@ -1,57 +1,56 @@
-export const FISH_API = 'https://marcconrad.com/uob/fish/api.php?out=json';
-
 export const MODES = {
-    beginner: { lives: 2, puzzle: 50 },
-    advanced: { lives: 3, puzzle: 30 },
+    beginner: { lives: 2, puzzle: 50, bonus: 5 },
+    advanced: { lives: 3, puzzle: 30, bonus: 10 },
 };
 
 export const LEVELS = [
-    { name: 'Winch', puzzles: 2 },
-    { name: 'Net', puzzles: 2 },
-    { name: 'Tide', puzzles: 3 },
-    { name: 'Cleat', puzzles: 3 },
+    { name: 'Power Core', puzzles: 2 },
+    { name: 'Cooling System', puzzles: 2 },
+    { name: 'Energy Grid', puzzles: 3 },
+    { name: 'Main Reactor', puzzles: 3 },
 ];
 
-function countForAsk(ask, fish, chest) {
-    const fishCount = Number(fish) || 0;
-    const chestCount = Number(chest) || 0;
-    if (ask === 'chest') return chestCount;
-    if (ask === 'both') return fishCount + chestCount;
-    if (ask === 'more') return Math.abs(fishCount - chestCount);
-    return fishCount;
+function countForAsk(ask, cells, chips) {
+    const cellsCount = Number(cells) || 0;
+    const chipsCount = Number(chips) || 0;
+    if (ask === 'chips') return chipsCount;
+    if (ask === 'both') return cellsCount + chipsCount;
+    if (ask === 'more') return Math.abs(cellsCount - chipsCount);
+    return cellsCount;
 }
 
-function promptForAsk(ask, fish, chest) {
-    const fishCount = Number(fish) || 0;
-    const chestCount = Number(chest) || 0;
-    if (ask === 'chest') return 'Count the chests.';
-    if (ask === 'both') return 'Count the fish and the chests.';
+function promptForAsk(ask, cells, chips) {
+    const cellsCount = Number(cells) || 0;
+    const chipsCount = Number(chips) || 0;
+    if (ask === 'chips') return 'Count the chips.';
+    if (ask === 'both') return 'Count the cells and the chips.';
     if (ask === 'more') {
-        return chestCount > fishCount
-            ? 'How many more chests than fish.'
-            : 'How many more fish than chests.';
+        if (chipsCount === cellsCount) return 'What is the difference between the two counts?';
+        return chipsCount > cellsCount
+            ? 'How many more chips than cells?'
+            : 'How many more cells than chips?';
     }
-    return 'Count the fish.';
+    return 'Count the cells.';
 }
 
-export function pickAsk(mode, fish, chest, previous, asked = []) {
+export function pickAsk(mode, cells, chips, previous, asked = []) {
     const ids = mode === 'advanced'
-        ? ['fish', 'chest', 'both', 'more']
-        : ['fish', 'chest'];
-    const options = ids.map((id) => ({ id, count: countForAsk(id, fish, chest) }));
-    let choices = previous ? options.filter((item) => item.id !== previous.ask) : options;
-    if (!choices.length) choices = options;
-    if (mode === 'advanced') {
-        const seen = new Set(asked);
-        const unseen = choices.filter((item) => !seen.has(item.id));
-        if (unseen.length) choices = unseen;
+        ? ['cells', 'chips', 'both', 'more']
+        : ['cells', 'chips'];
+    // Favor variety without ever ruling out a question type.
+    const recent = asked.slice(-3);
+    const priorCount = previous && countForAsk(previous.ask, previous.cells, previous.chips);
+    const weights = ids.map(id => {
+        const repeats = recent.filter(type => type === id).length;
+        const sameAnswer = countForAsk(id, cells, chips) === priorCount;
+        return (sameAnswer ? 0.8 : 1) / (1 + repeats);
+    });
+    let draw = Math.random() * weights.reduce((sum, weight) => sum + weight, 0);
+    for (const [index, weight] of weights.entries()) {
+        draw -= weight;
+        if (draw < 0) return ids[index];
     }
-    if (previous) {
-        const previousCount = countForAsk(previous.ask, previous.fish, previous.chest);
-        const changed = choices.filter((item) => item.count !== previousCount);
-        if (changed.length) choices = changed;
-    }
-    return choices[Math.floor(Math.random() * choices.length)].id;
+    return ids.at(-1);
 }
 
 export function lineFromCount(count) {
@@ -66,21 +65,29 @@ export function rotateLeft(values, places) {
     return values.slice(n).concat(values.slice(0, n));
 }
 
-export async function fetchFish() {
-    const response = await fetch(FISH_API);
-    if (!response.ok) throw new Error('Fish API failed');
-    const data = await response.json();
-    return {
-        image: data.question,
-        fish: Number(data.fish),
-        chest: Number(data.chest),
-    };
+
+export const SOCKET_COUNT = 20;
+
+export function generatePanel(previous) {
+    const limit = Math.floor(SOCKET_COUNT / 2);
+    const cells = 1 + Math.floor(Math.random() * limit);
+    let chips = 1 + Math.floor(Math.random() * limit);
+    if (cells === previous?.cells && chips === previous?.chips) {
+        chips = chips % limit + 1;
+    }
+    const slots = Array.from({ length: SOCKET_COUNT }, (_, i) =>
+        i < cells ? 'cell' : i < cells + chips ? 'chip' : null);
+    for (let i = slots.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+    return { cells, chips, slots };
 }
 
-export function berthRule(mode, index, fish, chest, codes, ask = 'fish') {
+export function systemRule(mode, index, cells, chips, codes, ask = 'cells') {
     const winch = codes[0] ?? 0;
-    const count = countForAsk(ask, fish, chest);
-    const prompt = promptForAsk(ask, fish, chest);
+    const count = countForAsk(ask, cells, chips);
+    const prompt = promptForAsk(ask, cells, chips);
     const spoken = {
         line: lineFromCount(count),
         count,
@@ -89,28 +96,28 @@ export function berthRule(mode, index, fish, chest, codes, ask = 'fish') {
     };
     if (mode === 'beginner') {
         const berths = [
-            { name: 'Winch', answer: fish + chest },
-            { name: 'Net', answer: fish * 2 },
-            { name: 'Tide', answer: chest + fish * 2 },
-            { name: 'Cleat', answer: Math.abs(fish - chest) },
+            { name: 'Power Core', answer: cells + chips },
+            { name: 'Cooling System', answer: cells * 2 },
+            { name: 'Energy Grid', answer: chips + cells * 2 },
+            { name: 'Main Reactor', answer: Math.abs(cells - chips) },
         ];
         return { ...berths[index], ...spoken };
     }
 
     const berths = [
-        { name: 'Winch', answer: fish * chest + fish },
-        { name: 'Net', answer: fish + chest * 3 },
-        { name: 'Tide', answer: fish >= chest ? fish * 2 - chest : chest * 2 - fish },
-        { name: 'Cleat', answer: (winch + fish * chest) % 10 },
+        { name: 'Power Core', answer: cells * chips + cells },
+        { name: 'Cooling System', answer: cells + chips * 3 },
+        { name: 'Energy Grid', answer: cells >= chips ? cells * 2 - chips : chips * 2 - cells },
+        { name: 'Main Reactor', answer: (winch + cells * chips) % 10 },
     ];
     return { ...berths[index], ...spoken };
 }
 
-export function gateAnswers(mode, fish, codes) {
+export function gateAnswers(mode, cells, codes) {
     if (mode === 'beginner') {
         return { answers: codes.slice(), shift: null };
     }
-    const shift = lineFromCount(fish);
+    const shift = lineFromCount(cells);
     const rotated = rotateLeft(codes, shift);
     const check = codes.reduce((sum, value) => sum + value, 0) % 10;
     return { answers: [...rotated, check], shift };

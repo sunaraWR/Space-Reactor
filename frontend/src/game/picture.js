@@ -1,5 +1,5 @@
-const FALLBACK = 'https://robohash.org/harbour-release?set=set1&size=200x200';
-const keyFor = (userId) => `harbor_picture_${userId}`;
+const FALLBACK = 'https://robohash.org/space-reactor?set=set1&size=200x200';
+const keyFor = (userId) => `space_reactor_picture_${userId}`;
 
 export function displayPicture(userId, stored) {
     const own = savedPicture(userId);

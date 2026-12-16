@@ -5,7 +5,7 @@ function requireIdentity(req, res, next) {
     const token = header.startsWith('Bearer ') ? header.slice(7) : '';
     if (!token) return res.status(401).json({ message: 'Sign in required' });
     try {
-        req.identity = jwt.verify(token, process.env.JWT_SECRET);
+        req.identity = jwt.verify(token, process.env.JWT_SECRET, { issuer: 'space_reactor' });
         next();
     } catch (err) {
         return res.status(401).json({ message: 'Sign in required' });

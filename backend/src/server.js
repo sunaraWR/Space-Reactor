@@ -18,7 +18,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/highscores', highscoreRoutes);
 
 app.get('/', (req, res) => {
-    res.send('Harbor Release API is running');
+    res.send('Space Reactor API is running');
 });
 
 // Initialize Database Tables
@@ -30,7 +30,7 @@ const initDB = async () => {
                 username VARCHAR(255) UNIQUE NOT NULL,
                 email VARCHAR(255) UNIQUE,
                 password VARCHAR(255) NOT NULL,
-                avatar VARCHAR(255) DEFAULT 'https://robohash.org/harbour-release?set=set1&size=200x200',
+                avatar VARCHAR(255) DEFAULT 'https://robohash.org/space-reactor?set=set1&size=200x200',
                 missions_count INT DEFAULT 0,
                 avg_time VARCHAR(20) DEFAULT '0:00',
                 total_time_seconds INT DEFAULT 0

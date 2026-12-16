@@ -9,7 +9,7 @@ const api = axios.create({
 // Add a request interceptor to include the JWT token
 api.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('harbour_release_token');
+        const token = localStorage.getItem('space_reactor_token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
@@ -30,6 +30,7 @@ export const authAPI = {
 };
 
 export const highscoresAPI = {
+    getCodes: (username, difficulty) => api.get('/highscores/codes', { params: { username, difficulty } }),
     getTop: (difficulty) => api.get('/highscores', { params: { difficulty } }),
     save: (data) => api.post('/highscores', data),
 };

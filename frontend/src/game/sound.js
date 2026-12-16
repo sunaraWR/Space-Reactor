@@ -1,8 +1,8 @@
 export const SFX = {
-    correct: '/sounds/bubbles.mp3?v=2',
-    wrong: '/sounds/heart.wav',
-    win: '/sounds/win.wav',
-    lose: '/sounds/negative-beeps.mp3',
+    correct: './sounds/bubbles.mp3?v=2',
+    wrong: './sounds/heart.wav',
+    win: './sounds/win.wav',
+    lose: './sounds/negative-beeps.mp3',
 };
 
 let currentSound = null;

@@ -1,0 +1,44 @@
+﻿.brief-scroll {
+  height:100%; overflow:auto; display:flex; padding:clamp(12px,2vh,32px) 3vw;
+  background:radial-gradient(ellipse at 15% 42%,#09436680,transparent 60%);
+}
+.brief {width:min(100%,1020px);margin:auto;color:#c1d4ed;font-size:14px;line-height:1.48}
+.brief header,.brief footer,.brief-stats,.trial,.legend {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brief header,.brief footer {padding:12px 0}
+.brief small {display:block;text-transform:uppercase;color:#71eaff;letter-spacing:.18em;font:700 11px/1.5 monospace}
+.brief h1,.brief h2 {font-weight:900;color:white;letter-spacing:-.035em;line-height:1.15}
+.brief h1 {font-size:clamp(30px,3vw,46px)}
+.brief h2 {font-size:clamp(22px,2vw,30px);margin:8px 0}
+.brief-stats span {padding-left:16px;border-left:1px solid #436588;font-size:12px}
+.brief-stats b {display:block;font-size:20px;color:#edfaff;font-variant-numeric:tabular-nums}
+.brief-stats span:first-child b {color:#ff7f9f;letter-spacing:.08em}
+.brief-body {display:grid;grid-template-columns:46% 54%;background:#09142aed;border:1px solid #30537a;border-radius:18px;overflow:hidden}
+.training-bay {position:relative;min-height:330px;background:radial-gradient(circle,#104d78,#040d20 72%);border-right:1px solid #244568}
+.training-bay .reactor {position:absolute;inset:16px 0 36px;height:auto}
+.training-bay small {position:absolute;top:14px;left:18px;font-size:10px}
+.legend {position:absolute;bottom:12px;width:100%;justify-content:center;gap:34px;font-weight:700}
+.legend i {display:inline-block;margin-right:5px;width:12px;height:12px;border-radius:50%;background:#4cecff;box-shadow:0 0 12px #35dbff}
+.legend span+span i {background:#aa73ff;border-radius:2px;box-shadow:0 0 12px #9952eb}
+.drill {padding:clamp(20px,2.2vw,36px);align-self:center}
+.trial {margin:16px 0 8px}
+.trial input {min-width:0;width:100%;background:#040a19;color:white;border:1px solid #39739b;padding:10px 14px;border-radius:8px;font-size:18px}
+.brief button {cursor:pointer;font-weight:750;color:#a3ecff;white-space:nowrap}
+.brief button:hover {filter:brightness(1.2)}
+.brief-rules {margin-top:16px;padding-top:12px;border-top:1px solid #273b5c;display:grid;gap:6px}
+.route {padding:18px 0 6px}
+.route ol {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0}
+.route li {display:flex;align-items:center;gap:12px;padding:10px 14px;font-weight:700;color:#fff;border-top:2px solid #4ed9f8;background:linear-gradient(110deg,#163757,#0c1931)}
+.route li:nth-child(n+3) {border-color:#a68cff}
+.route b {font:700 22px monospace;color:#87eaff}
+.route span {display:block;color:#9bb5d6;font-size:12px;font-weight:500}
+.brief .ignite {background:linear-gradient(110deg,#58efff,#83beff);color:#051329;padding:14px 30px;letter-spacing:.08em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+@media(max-width:760px){
+  .brief header {align-items:flex-start;flex-direction:column}
+  .brief-stats {width:100%;gap:4px}
+  .brief-stats span {padding-left:8px}
+  .brief-body {grid-template-columns:1fr}
+  .training-bay {min-height:290px}
+  .route ol {grid-template-columns:1fr 1fr}
+  .route li {gap:6px;padding:8px;font-size:12px}
+  .brief .ignite {padding:12px;font-size:12px}
+}

@@ -17,3 +17,18 @@ credentials*.json
 .DS_Store
 Thumbs.db
 .idea/
+
+# Local exports, private files and unused audio
+/TripMeld-Sri-Lanka-CRM.xlsx
+/frontend/public/sounds/orbital-current.wav
+*.sql.gz
+*.dump
+*.bak
+*.sqlite*
+*.env.local
+*.crt
+*.jks
+*.tsbuildinfo
+.vite/
+playwright-report/
+test-results/

@@ -16,11 +16,12 @@ router.get('/', async (req, res) => {
 
         const query = `
             SELECT h.username, h.level, h.total_time, h.difficulty, h.dock_code, h.date,
-                (SELECT GROUP_CONCAT(cracked.dock_code ORDER BY cracked.date SEPARATOR ',')
+                (SELECT cracked.dock_code
                  FROM highscores AS cracked
                  WHERE cracked.username = h.username
                  AND cracked.difficulty = h.difficulty
-                 AND CHAR_LENGTH(cracked.dock_code) = 4) AS cracked_codes
+                 AND CHAR_LENGTH(cracked.dock_code) = 4
+                 ORDER BY cracked.date DESC, cracked.id DESC LIMIT 1) AS latest_code
             FROM highscores h
             INNER JOIN (
                 SELECT username, difficulty, MIN(total_time) AS best_time
@@ -47,6 +48,22 @@ router.get('/', async (req, res) => {
         res.json(scores);
     } catch (err) {
         res.status(500).json({ error: err.message });
+    }
+});
+
+router.get('/codes', async (req, res) => {
+    const { username, difficulty } = req.query;
+    if (typeof username !== 'string' || !username || typeof difficulty !== 'string' || !difficulty) {
+        return res.status(400).json({ message: 'Player and mode required' });
+    }
+    try {
+        const [codes] = await db.query(
+            'SELECT id, dock_code AS code, date FROM highscores ' +
+            'WHERE username = ? AND difficulty = ? AND CHAR_LENGTH(dock_code) = 4 ' +
+            'ORDER BY date DESC, id DESC', [username, difficulty]);
+        res.json(codes);
+    } catch {
+        res.status(500).json({ message: 'Could not load reactor codes' });
     }
 });
 

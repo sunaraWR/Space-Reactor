@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
+import MissionIntro from './components/MissionIntro';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import AuthCard from './components/AuthCard';
 import Home from './components/Home';
 import MainMenu from './components/MainMenu';
@@ -6,27 +7,26 @@ import HowToPlay from './components/HowToPlay';
 import Game from './components/Game';
 import Highscores from './components/Highscores';
 import Profile from './components/Profile';
-import FloatingBoats from './components/FloatingBoats';
-import bgImage from './assets/bg.png';
-import logo from './assets/logo.png';
+import Reactor from './components/Reactor';
 import { highscoresAPI, authAPI } from './services/api';
 import { displayPicture, savedPicture } from './game/picture';
 import { emit, on } from './game/events';
 
-// Reliable direct MP3 link
-const BGM_URL = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3';
+const BGM_URL = './sounds/fictionvfxstudio-heroic-the-entry-of-actor-bgm-199887.mp3';
 
 function App() {
   const [view, setView] = useState('landing');
   const [difficulty, setDifficulty] = useState(null);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('space_reactor_user') || 'null'));
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [soundVolume, setSoundVolume] = useState(0.7);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
   const audioRef = useRef(null);
   const viewRef = useRef('landing');
   const soundState = useRef({ enabled: true, volume: 0.7 });
-  soundState.current = { enabled: soundEnabled, volume: soundVolume };
+  useEffect(() => {
+    soundState.current = { enabled: soundEnabled, volume: soundVolume };
+  }, [soundEnabled, soundVolume]);
 
   const applyMusic = () => {
     const audio = audioRef.current;
@@ -44,18 +44,10 @@ function App() {
     applyMusic();
   }, [view, soundEnabled, soundVolume, audioUnlocked]);
 
-  // Load user session on mount
-  useEffect(() => {
-    const savedUser = localStorage.getItem('harbour_release_user');
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-  }, []);
-
   const handleLogin = (userData, token) => {
     setUser(userData);
-    localStorage.setItem('harbour_release_user', JSON.stringify(userData));
-    localStorage.setItem('harbour_release_token', token);
+    localStorage.setItem('space_reactor_user', JSON.stringify(userData));
+    localStorage.setItem('space_reactor_token', token);
     viewRef.current = 'home';
     setAudioUnlocked(true);
     setView('home');
@@ -63,8 +55,8 @@ function App() {
 
   const handleLogout = () => {
     setUser(null);
-    localStorage.removeItem('harbour_release_user');
-    localStorage.removeItem('harbour_release_token');
+    localStorage.removeItem('space_reactor_user');
+    localStorage.removeItem('space_reactor_token');
     viewRef.current = 'landing';
     setAudioUnlocked(false);
     setView('landing');
@@ -72,13 +64,15 @@ function App() {
 
   const handleUpdateUser = (updatedUser) => {
     setUser(updatedUser);
-    localStorage.setItem('harbour_release_user', JSON.stringify(updatedUser));
+    localStorage.setItem('space_reactor_user', JSON.stringify(updatedUser));
   };
 
-  const handleGameEnd = async (stats) => {
+  const savingScore = useRef(false);
+  const handleGameEnd = useCallback(async (stats) => {
+    if (savingScore.current) return;
     if (user && stats?.won) {
       try {
-        // Save highscore if it was a win
+        savingScore.current = true;
         await highscoresAPI.save({
           username: user.game_name || user.username,
           level: stats.level,
@@ -98,11 +92,13 @@ function App() {
 
       } catch (err) {
         console.error('Failed to update stats or highscore:', err);
+      } finally {
+        savingScore.current = false;
       }
     }
     viewRef.current = 'menu';
     setView('menu');
-  };
+  }, [user, difficulty]);
 
   useEffect(() => {
     const stops = [
@@ -128,40 +124,40 @@ function App() {
       }),
     ];
     return () => stops.forEach((stop) => stop());
-  }, [user, difficulty]);
+  }, [handleGameEnd]);
 
+  const audible = soundEnabled && soundVolume > 0;
   return (
     <div className="relative h-screen w-screen overflow-hidden text-slate-200" onClick={() => { setAudioUnlocked(true); applyMusic(); }}>
       {/* Hidden Global Audio Element */}
-      <audio key={BGM_URL} ref={audioRef} src={BGM_URL} loop preload="auto" />
+      <audio key={BGM_URL} ref={audioRef} src={BGM_URL} loop preload="none" />
 
-      {/* Immersive Background Layers */}
-      <div
-        className="web-background"
-        style={{ backgroundImage: `url(${bgImage})` }}
-      />
-      <div className="web-overlay" />
-      {['landing', 'menu', 'instructions', 'highscores', 'profile'].includes(view) && <FloatingBoats />}
-
-      {/* Top Bar - Persistent Gaming Style */}
-      <nav className="absolute top-0 left-0 w-full h-16 bg-black/60 backdrop-blur-md border-b border-white/5 z-50 flex items-center justify-between px-8">
+      <nav className="absolute top-0 left-0 w-full h-16 bg-black/60 backdrop-blur-md border-b border-white/5 z-50 flex items-center justify-between px-3 md:px-8">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => user && emit('nav', { view: 'home' })}>
-          <img src={logo} alt="Mini Logo" className="w-8 h-8" />
           <span className="text-sm font-black uppercase tracking-[0.2em] text-white">
-            Harbor<span className="text-pink-300">Release</span>
+            Space <span className="text-pink-300">Reactor</span>
           </span>
         </div>
-        <div className="flex gap-6 items-center">
+        <div className="flex gap-2 md:gap-6 items-center">
           {user && (
-            <div className="flex items-center gap-4 bg-white/5 px-4 py-1.5 rounded-full border border-white/5">
-              <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Audio Status</span>
-              <span className={audioUnlocked ? "text-emerald-400 text-[10px]" : "text-rose-500 text-[10px]"}>
-                {audioUnlocked ? "● SYNCED" : "○ OFFLINE"}
-              </span>
-            </div>
+            <button
+              type="button"
+              aria-label={audible ? 'Mute sound' : 'Enable sound'}
+              title={audible ? 'Mute sound' : 'Enable sound'}
+              onClick={() => emit('settings:sound', { enabled: !audible, volume: soundVolume || .7 })}
+              className="sound-key"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 9.5Q3 8 4.5 8H7l4.6-3.6Q13 3.5 13 5v14q0 1.5-1.4.6L7 16H4.5Q3 16 3 14.5Z" fill="currentColor"/>
+                <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                  <path d={audible ? 'M16 9q3 3 0 6' : 'M16 9.5l5 5m0-5-5 5'}/>
+                  {audible && soundVolume > .5 && <path d="M18.7 6q5.6 6 0 12"/>}
+                </g>
+              </svg>
+            </button>
           )}
           {!user ? (
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Awaiting Identity...</span>
+            <span className="text-xs text-slate-400">Guest</span>
           ) : (
             <div className="flex items-center gap-4">
               <div
@@ -188,41 +184,23 @@ function App() {
         </div>
       </nav>
 
+      {['menu','highscores','profile'].includes(view) && (
+        <div className="station-sky" aria-hidden="true">
+          <Reactor ambient travel={view === 'menu'} power={view === 'highscores' ? .55 : .22} />
+        </div>
+      )}
       <main key={view} className="screen-enter relative z-10 h-full w-full pt-16">
         {view === 'landing' && (
-          <div className="h-[calc(100vh-64px)] w-full flex flex-col lg:flex-row items-center justify-center lg:justify-between px-8 lg:px-24 py-8 gap-12">
-            <div className="flex-1 flex flex-col justify-center max-w-2xl">
-              <div className="animate-fade-in">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 mb-6 backdrop-blur-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
-                  <span className="text-pink-300 text-[10px] font-bold uppercase tracking-widest">System Online</span>
-                </div>
-                <h1 className="text-5xl lg:text-7xl font-black text-white tracking-tighter mb-4 lowercase">
-                  Release <span className="text-pink-300">the boat</span>
-                </h1>
-                <p className="text-xl lg:text-2xl text-slate-400 font-medium mb-8 leading-snug">
-                  A dock game on the Fish API. <br />
-                  Build the code. Let the boat go.
-                </p>
-
-                {user && (
-                  <button
-                    onClick={() => emit('nav', { view: 'home', unlock: true })}
-                    className="shine-button px-10 py-5 rounded-2xl text-sm font-black uppercase tracking-[0.2em]"
-                  >
-                    Continue Mission: {user.username}
-                  </button>
-                )}
-              </div>
-            </div>
-            <div className="flex-shrink-0 w-full lg:w-auto flex items-center justify-center">
+          <div className="launch">
+            <MissionIntro user={user} />
+            <Reactor /><div className="w-full flex items-center justify-center">
               {!user && <AuthCard />}
             </div>
           </div>
         )}
 
         {view === 'home' && (
-          <Home name={user?.game_name || user?.username} />
+          <Home user={user} />
         )}
 
         {view === 'menu' && (
