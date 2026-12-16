@@ -1,0 +1,915 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #2a121c;
+  --text-main: #f8fafc;
+  --text-muted: #c08497;
+  --primary: #f0a4c0;
+  --primary-hover: #e888ab;
+  --border: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(15, 23, 42, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 164, 192, 0.35);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 164, 192, 0.65);
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Lock the viewport */
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+.web-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  /* Slight scale for potential parallax later */
+}
+
+.web-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at 20% 40%, rgba(244, 164, 192, 0.28) 0%, rgba(42, 18, 28, 0.94) 70%);
+}
+
+.clean-card {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.form-input {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 0.875rem 1.125rem;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--primary) 0%, #818cf8 100%);
+  color: white;
+  font-weight: 700;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+}
+
+/* Gaming Vibe Styles */
+.game-title {
+  text-shadow: 0 0 20px rgba(244, 164, 192, 0.55),
+    0 0 40px rgba(244, 164, 192, 0.25);
+  letter-spacing: -0.02em;
+}
+
+.maze-highlight {
+  text-shadow: 0 0 30px rgba(236, 72, 153, 0.6),
+    0 0 60px rgba(236, 72, 153, 0.3);
+}
+
+.shine-button {
+  position: relative;
+  background: linear-gradient(180deg, #f6c3d6 0%, #e48aaf 52%, #c85d8b 100%);
+  color: white;
+  border: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 0 #7a304c;
+  text-shadow: 0 1px 0 rgba(80, 16, 40, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+}
+
+.shine-button:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #7a304c;
+}
+
+.shine-button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 #7a304c;
+}
+
+.shine-button:disabled {
+  transform: none;
+  filter: saturate(0.4);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-150%) rotate(45deg);
+  }
+
+  100% {
+    transform: translateX(150%) rotate(45deg);
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.02) translateY(-5px);
+    filter: brightness(1.2);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Auth Transitions */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bounce-short {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-short {
+  animation: bounce-short 0.5s ease-in-out infinite;
+}
+
+.mode-frame-green {
+  border-color: #4ade80;
+  box-shadow: inset 0 0 12px rgba(74, 222, 128, 0.35), 0 0 10px rgba(74, 222, 128, 0.28);
+}
+
+.mode-frame-green-on {
+  background: rgba(22, 101, 52, 0.45);
+  animation: radiate-green 1.5s ease-in-out infinite;
+}
+
+.mode-frame-red {
+  border-color: #f87171;
+  box-shadow: inset 0 0 12px rgba(248, 113, 113, 0.35), 0 0 10px rgba(248, 113, 113, 0.28);
+}
+
+.mode-frame-red-on {
+  background: rgba(127, 29, 29, 0.45);
+  animation: radiate-red 1.5s ease-in-out infinite;
+}
+
+@keyframes radiate-green {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(74, 222, 128, 0.45), 0 0 8px rgba(74, 222, 128, 0.45);
+  }
+  50% {
+    box-shadow: inset 0 0 18px rgba(74, 222, 128, 0.85), 0 0 26px rgba(74, 222, 128, 0.95);
+  }
+}
+
+@keyframes radiate-red {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(248, 113, 113, 0.45), 0 0 8px rgba(248, 113, 113, 0.45);
+  }
+  50% {
+    box-shadow: inset 0 0 18px rgba(248, 113, 113, 0.85), 0 0 26px rgba(248, 113, 113, 0.95);
+  }
+}
+
+.play-sheet {
+  border: 1px solid rgba(244, 164, 192, 0.22);
+  border-radius: 18px;
+  background: rgba(22, 8, 14, 0.82);
+  padding: 28px 32px 12px;
+}
+
+.play-head {
+  text-align: center;
+  padding-bottom: 8px;
+}
+
+.play-head p {
+  color: #f4a4c0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.play-head h1 {
+  margin-top: 4px;
+  color: white;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.play-head ul {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.play-head li {
+  min-width: 108px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 164, 192, 0.28);
+  background: rgba(244, 164, 192, 0.08);
+  padding: 8px 14px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.play-rule {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 4px 18px;
+}
+
+.play-rule h2 {
+  color: #f4a4c0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.play-rule p {
+  margin-top: 6px;
+  color: #f6e8ee;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.play-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.play-levels div {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 14px 12px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.play-levels span {
+  color: #f4a4c0;
+  font-weight: 600;
+}
+
+.float-boat {
+  position: absolute;
+  width: 220px;
+  overflow: visible;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 8px rgba(12, 8, 16, 0.28));
+}
+
+.float-boat-0 { left: 1%; top: 6%; width: 230px; animation: drift-sail 7s ease-in-out infinite; }
+.float-boat-1 { right: 2%; top: 12%; width: 240px; animation: drift-kayak 6.5s ease-in-out infinite; }
+.float-boat-2 { left: 3%; bottom: 5%; width: 250px; animation: drift-canoe 7.5s ease-in-out infinite; }
+.float-boat-3 { right: 2%; bottom: 6%; width: 240px; animation: drift-row 6.8s ease-in-out infinite; }
+
+.boat-shadow { fill: rgba(8, 16, 28, 0.28); }
+
+.boat-wake {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.7;
+  animation: wake-shift 2.4s ease-in-out infinite;
+}
+
+.sail-cloth {
+  transform-origin: 122px 96px;
+  animation: sail-flap 3.6s ease-in-out infinite;
+}
+
+.sail-jib {
+  transform-origin: 118px 90px;
+  animation-delay: 0.35s;
+}
+
+.boat-pennant {
+  transform-origin: 120px 33px;
+  animation: pennant-snap 1.6s ease-in-out infinite;
+}
+
+.kayak-paddle {
+  transform-origin: 130px 50px;
+  animation: paddle-dip 2.8s ease-in-out infinite;
+}
+
+.canoe-paddle {
+  transform-box: fill-box;
+  transform-origin: 30% 20%;
+}
+
+.canoe-paddle-a { animation: canoe-stroke 2.6s ease-in-out infinite; }
+
+.row-oar { transform-box: fill-box; }
+.row-oar-port { transform-origin: 78% 18%; animation: oar-sweep 2.8s ease-in-out infinite; }
+.row-oar-starboard { transform-origin: 22% 18%; animation: oar-sweep 2.8s ease-in-out infinite; }
+
+@keyframes drift-sail {
+  0%, 100% { transform: translateY(0) rotate(-1.1deg); }
+  50% { transform: translateY(-7px) rotate(1.1deg); }
+}
+
+@keyframes drift-kayak {
+  0%, 100% { transform: translateY(2px) rotate(1deg); }
+  50% { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes drift-canoe {
+  0%, 100% { transform: translateY(0) rotate(0.8deg); }
+  50% { transform: translateY(-8px) rotate(-0.9deg); }
+}
+
+@keyframes drift-row {
+  0%, 100% { transform: translateY(1px) rotate(-0.8deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes sail-flap {
+  0%, 100% { transform: skewX(0deg) scaleX(1); }
+  50% { transform: skewX(-2.5deg) scaleX(0.98); }
+}
+
+@keyframes pennant-snap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes paddle-dip {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes canoe-stroke {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(11deg); }
+}
+
+@keyframes oar-sweep {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes wake-shift {
+  0%, 100% { transform: translateX(0); opacity: 0.35; }
+  50% { transform: translateX(-6px); opacity: 0.8; }
+}
+
+.harbor-stage {
+  position: relative;
+  width: 380px;
+  flex: 0 0 380px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #8ecae6;
+  box-shadow: 0 18px 40px rgba(40, 10, 24, 0.28);
+}
+
+.harbor-stage.harbor-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.harbor-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sailor {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sailor-idle 2.8s ease-in-out infinite;
+}
+
+.craft {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.craft.is-held .hull {
+  transform-box: fill-box;
+  transform-origin: 18% 55%;
+  animation: hull-bob 3.2s ease-in-out infinite;
+}
+
+.craft.is-held .moor {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: rope-sway 3.2s ease-in-out infinite;
+}
+
+.craft.is-away {
+  animation: boat-release 3.2s ease-in forwards;
+}
+
+.craft.is-away .moor {
+  animation: line-drop 0.35s ease forwards;
+}
+
+.craft.is-sunk {
+  animation: boat-sink 2.6s ease-in forwards;
+}
+
+.craft.is-sunk .moor {
+  animation: line-drop 0.55s ease forwards;
+}
+
+.craft.is-sunk .pennant {
+  animation: none;
+}
+
+.moor {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.wake-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glint 2.4s ease-in-out infinite;
+}
+
+.foam {
+  animation: wave-slide 7s linear infinite;
+}
+
+.pennant {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: pennant 0.7s ease-in-out infinite;
+}
+
+.sea-wave {
+  animation: wave-slide 6s linear infinite;
+}
+
+.sea-wave-b {
+  animation-duration: 4.6s;
+  animation-direction: reverse;
+}
+
+.cloud-a { animation: cloud-drift 22s linear infinite; }
+.cloud-b { animation: cloud-drift 28s linear infinite reverse; }
+
+.gull { animation: gull-cruise 9s ease-in-out infinite alternate; }
+.gull-back { animation-name: gull-cruise-back; }
+.wing { transform-box: fill-box; transform-origin: right center; }
+.wing-fore { animation: wing-flap 0.85s ease-in-out infinite; }
+.wing-rear { animation: wing-flap 0.85s ease-in-out infinite reverse; }
+
+@keyframes sailor-idle {
+  0%, 100% { transform: rotate(-0.8deg) translateY(0); }
+  35% { transform: rotate(0.4deg) translateY(-1px); }
+  70% { transform: rotate(1.3deg) translateY(1px); }
+}
+
+@keyframes hull-bob {
+  0%, 100% { transform: translate(0, 0) rotate(-2.2deg); }
+  32% { transform: translate(3px, -7px) rotate(2.6deg); }
+  68% { transform: translate(-2px, 5px) rotate(-1deg); }
+}
+
+@keyframes rope-sway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes pennant {
+  0%, 100% { transform: rotate(2deg) scaleX(1); }
+  25% { transform: rotate(-12deg) scaleX(0.92); }
+  55% { transform: rotate(7deg) scaleX(1); }
+  80% { transform: rotate(-6deg) scaleX(0.96); }
+}
+
+@keyframes wave-slide {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-14px, 3px); }
+  50% { transform: translate(-28px, -1px); }
+  75% { transform: translate(-40px, 2px); }
+  100% { transform: translate(-56px, 0); }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(36px); }
+}
+
+@keyframes glint {
+  0%, 100% { opacity: 0.2; transform: scaleX(0.8); }
+  50% { opacity: 0.85; transform: scaleX(1.15); }
+}
+
+@keyframes gull-cruise {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(80px, 14px); }
+}
+
+@keyframes gull-cruise-back {
+  0% { transform: translate(0, 10px); }
+  100% { transform: translate(-80px, -8px); }
+}
+
+@keyframes wing-flap {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-26deg); }
+}
+
+.harbor-dock {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34%;
+  height: 58%;
+  background: repeating-linear-gradient(90deg, #edd9c8 0 12px, #d9bfab 12px 14px);
+  border-right: 5px solid #b08974;
+  z-index: 3;
+}
+
+.harbor-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78%;
+  background: repeating-linear-gradient(90deg, #f7c3d6 0 18px, #f4b0c9 18px 36px);
+  animation: water-shift 2.4s linear infinite;
+  z-index: 1;
+}
+
+.harbor-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.harbor-lines line {
+  stroke: #5c2438;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.harbor-lines line.line-gone {
+  animation: line-drop 0.4s ease forwards;
+}
+
+.dock-hand {
+  position: absolute;
+  left: 1%;
+  top: 34%;
+  width: 32%;
+  height: 48%;
+  z-index: 7;
+  overflow: visible;
+}
+
+.rope,
+.rope-two {
+  position: absolute;
+  left: 28%;
+  bottom: 36%;
+  width: 70px;
+  height: 3px;
+  background: #5c2438;
+  transform-origin: left center;
+  z-index: 2;
+}
+
+.rope-two {
+  bottom: 32%;
+  width: 54px;
+}
+
+.rope-gone {
+  animation: rope-drop 0.45s ease forwards;
+}
+
+.boat-slot {
+  position: absolute;
+  left: 48%;
+  width: 42%;
+  height: 15%;
+  z-index: 5;
+}
+
+.slot-0 { top: 6%; }
+.slot-1 { top: 24%; }
+.slot-2 { top: 42%; }
+.slot-3 { top: 60%; }
+.slot-4 { top: 78%; }
+
+.mini-rope {
+  position: absolute;
+  left: 0;
+  bottom: 16px;
+  width: 42px;
+  height: 3px;
+  background: #5c2438;
+  transform-origin: left center;
+  z-index: 6;
+}
+
+.boat-slot.boat-tied {
+  animation: boat-bob 2.2s ease-in-out infinite;
+}
+
+.slot-1.boat-tied { animation-delay: 0.3s; }
+.slot-2.boat-tied { animation-delay: 0.6s; }
+.slot-3.boat-tied { animation-delay: 0.9s; }
+.slot-4.boat-tied { animation-delay: 1.2s; }
+
+.boat-slot.boat-released {
+  animation: boat-release 3.4s ease-in forwards;
+}
+
+.harbor-caption {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 6;
+  margin: 0;
+  color: #5c2438;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@keyframes boat-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(7px) rotate(1deg); }
+}
+
+@keyframes rope-drop {
+  to { opacity: 0; transform: rotate(28deg) scaleX(0.4); }
+}
+
+@keyframes line-drop {
+  to { opacity: 0; }
+}
+
+@keyframes boat-release {
+  0% { transform: translate(0, 0) rotate(-1deg); opacity: 1; }
+  14% { transform: translate(-10px, 4px) rotate(3deg); opacity: 1; }
+  32% { transform: translate(28px, -2px) rotate(-2deg); opacity: 1; }
+  100% { transform: translate(260px, -20px) rotate(-7deg); opacity: 0; }
+}
+
+@keyframes boat-sink {
+  0% { transform: translate(0, 0) rotate(-2deg); opacity: 1; }
+  30% { transform: translate(8px, 24px) rotate(10deg); opacity: 1; }
+  100% { transform: translate(-12px, 180px) rotate(32deg); opacity: 0; }
+}
+
+.screen-enter {
+  animation: screen-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: screen-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes screen-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.catch-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.catch-frame.feedback-hit {
+  animation: board-hit 0.38s ease;
+}
+
+.catch-frame.feedback-miss {
+  animation: board-shake 0.42s ease;
+}
+
+.catch-photo {
+  animation: photo-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dock-digit.filled {
+  animation: digit-stamp 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stat-pop {
+  display: inline-block;
+  animation: stat-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-hot strong {
+  animation: timer-warn 0.7s ease-in-out infinite;
+}
+
+.end-card {
+  animation: end-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes board-hit {
+  0% { box-shadow: inset 0 0 0 0 rgba(134, 239, 172, 0); }
+  35% { box-shadow: inset 0 0 0 4px rgba(134, 239, 172, 0.9); }
+  100% { box-shadow: inset 0 0 0 0 rgba(134, 239, 172, 0); }
+}
+
+@keyframes board-shake {
+  0%, 100% { transform: translateX(0); box-shadow: inset 0 0 0 0 rgba(251, 113, 133, 0); }
+  20% { transform: translateX(-8px); box-shadow: inset 0 0 0 3px rgba(251, 113, 133, 0.85); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes photo-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes digit-stamp {
+  from { opacity: 0; transform: translateY(8px) scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes stat-pop {
+  from { transform: scale(1.18); }
+  to { transform: scale(1); }
+}
+
+@keyframes timer-warn {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes end-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter,
+  .animate-fade-in,
+  .catch-photo,
+  .dock-digit.filled,
+  .stat-pop,
+  .end-card,
+  .boat-slot.boat-tied,
+  .boat-slot.boat-released,
+  .harbor-water,
+  .sailor,
+  .craft.is-held .hull,
+  .craft.is-held .moor,
+  .craft.is-held,
+  .pennant,
+  .sea-wave,
+  .foam,
+  .wake-glint,
+  .cloud-a,
+  .cloud-b,
+  .gull,
+  .wing-fore,
+  .wing-rear,
+  .stat-hot strong,
+  .float-boat,
+  .sail-cloth,
+  .boat-pennant,
+  .kayak-paddle,
+  .canoe-paddle-a,
+  .canoe-paddle-b,
+  .row-oar-port,
+  .row-oar-starboard,
+  .boat-wake {
+    animation: none;
+  }
+
+  .craft.is-sunk {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes water-shift {
+  to { background-position: 36px 0; }
+}
